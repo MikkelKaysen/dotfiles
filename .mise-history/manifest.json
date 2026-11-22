@@ -246,8 +246,5 @@
     "age19zl6cm82qfalwqej9wumyjal50tpt4qftgfau80j095y6zmcuusskwj95t",
     "age1f7r4zyrd0vxctyvhvmssnyh85095zv0qcu3lg9utlwgqmfrjhy4q5nrjyz"
   ],
-  "permissions": {
-    "home/.config": 448,
-    "home/.config/opencode/cli.json": 384
-  }
+  "permissions": {}
 }
