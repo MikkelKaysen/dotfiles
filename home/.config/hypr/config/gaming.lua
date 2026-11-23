@@ -50,7 +50,8 @@ local function sync()
     local now = os.time()
     if want == sent and now - sent_at < RESYNC then return end
     local action = want and "press" or "release"
-    hl.exec_cmd(("/usr/bin/timeout 3 " .. KANATA .. " msg -p " .. PORT
+    local wrapper = os.getenv("HOME") .. "/.local/bin/kanata-msg.py"
+    hl.exec_cmd(("/usr/bin/timeout 3 " .. wrapper .. " -p " .. PORT
         .. " act-on-fake-key " .. VKEY .. " " .. action .. " >/dev/null 2>&1"))
     if want ~= sent then
         print(("[gaming] %s (game %s)"):format(action, want and "present" or "gone"))
