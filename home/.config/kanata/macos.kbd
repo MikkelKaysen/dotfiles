@@ -3,8 +3,12 @@
 ;; Timings: sunaku glove80-keymaps @ v52, DIFFICULTY_LEVEL 0.
 ;;
 ;; Gaming mode: tap ScrollLock (slck) to toggle the `gaming` layer.
-;; In `gaming` the home row emits plain letters (no mods) and CapsLock
-;; still emits Left Ctrl. Tap ScrollLock again to return to base.
+;; In `gaming` the home row emits plain letters (no mods) and CapsLock still emits Left Ctrl.
+;; Tap ScrollLock again to return to base.
+;;
+;; Side chording: while a home-row mod on one side is held (resolved past
+;; its hold timeout), the `lmods`/`rmods` layer arms and the other home-row
+;; keys on that side act as plain modifiers immediately.
 
 (defcfg
   process-unmapped-keys yes
@@ -28,21 +32,29 @@
 (deflayer base
   lctl
 
-  (tap-hold-tap-keys 300 270 a    lctl $lhs (require-prior-idle 150))
-  (tap-hold-tap-keys 300 240 s    lalt $lhs (require-prior-idle 150))
-  (tap-hold-tap-keys 300 210 d    lmet $lhs (require-prior-idle 150))
-  (tap-hold-tap-keys 300 180 f    lsft $lhs (require-prior-idle 150))
+  (tap-hold-tap-keys 300 270 a    (multi lctl (layer-while-held lmods)) $lhs (require-prior-idle 150))
+  (tap-hold-tap-keys 300 240 s    (multi lalt (layer-while-held lmods)) $lhs (require-prior-idle 150))
+  (tap-hold-tap-keys 300 210 d    (multi lmet (layer-while-held lmods)) $lhs (require-prior-idle 150))
+  (tap-hold-tap-keys 300 180 f    (multi lsft (layer-while-held lmods)) $lhs (require-prior-idle 150))
 
-  (tap-hold-tap-keys 300 180 j    rsft $rhs (require-prior-idle 150))
-  (tap-hold-tap-keys 300 210 k    rmet $rhs (require-prior-idle 150))
-  (tap-hold-tap-keys 300 240 l    ralt $rhs (require-prior-idle 150))
-  (tap-hold-tap-keys 300 270 scln rctl $rhs (require-prior-idle 150))
+  (tap-hold-tap-keys 300 180 j    (multi rsft (layer-while-held rmods)) $rhs (require-prior-idle 150))
+  (tap-hold-tap-keys 300 210 k    (multi rmet (layer-while-held rmods)) $rhs (require-prior-idle 150))
+  (tap-hold-tap-keys 300 240 l    (multi ralt (layer-while-held rmods)) $rhs (require-prior-idle 150))
+  (tap-hold-tap-keys 300 270 scln (multi rctl (layer-while-held rmods)) $rhs (require-prior-idle 150))
 
   (layer-toggle gaming)
 )
 
-;; Gaming mode: ScrollLock toggles this layer on/off.
-;; Home-row mods are disabled (plain letters); CapsLock still emits Left Ctrl.
+;; Armed while any left home-row mod is held; other left home keys act as plain mods.
+(deflayer lmods
+  _  lctl lalt lmet lsft   _ _ _ _ _
+)
+
+;; Armed while any right home-row mod is held; other right home keys act as plain mods.
+(deflayer rmods
+  _  _ _ _ _   rsft rmet ralt rctl _
+)
+
 (deflayer gaming
   lctl
 
