@@ -13,6 +13,7 @@ require("config.monitors")
 require("config.windowrules")
 require("config.pip")
 require("config.workspaces")
+require("config.gaming")
 
 -- For Noctalia Color templates
 require("noctalia").apply_theme()

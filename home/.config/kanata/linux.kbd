@@ -2,7 +2,11 @@
 ;; Applies to every keyboard EXCEPT the MoErgo Glove80, which keeps its own
 ;; ZMK layers / home-row mods untouched.
 ;;
-;; Gaming mode: tap ScrollLock (slck) toggles the `gaming` layer.
+;; Gaming mode: tap ScrollLock (slck) toggles the `gaming` layer manually.
+;; Hyprland (config/gaming.lua) also auto-arms it via the `gaming-auto`
+;; virtual key while a game is running. That needs kanata's TCP control
+;; port, enabled on the systemd unit (--port 127.0.0.1:7070; source of
+;; truth: ~/.config/mise/config.desktop.toml).
 ;; In `gaming` the home row emits plain letters (no mods) and CapsLock
 ;; still emits Left Ctrl. Tap ScrollLock again to return to base.
 ;;
