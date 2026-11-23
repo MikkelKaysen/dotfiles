@@ -44,6 +44,11 @@
   rhs ( 6 7 8 9 0 y u i o p h j k l scln n m , . / )
 )
 
+(defvirtualkeys
+  ;; Auto-driven by Hyprland while a game is running (see config/gaming.lua).
+  gaming-auto (layer-while-held gaming)
+)
+
 (deflayer base
   lctl
 
