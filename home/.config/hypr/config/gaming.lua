@@ -8,7 +8,6 @@
 -- Requires kanata's TCP control port (--port 127.0.0.1:7070), enabled in
 -- the dev.mise.kanata systemd unit (source: mise config.desktop.toml).
 
-local KANATA = "/usr/bin/kanata"
 local PORT   = "7070"
 local VKEY   = "gaming-auto"
 local RESYNC = 15 -- seconds; resend state periodically so kanata restarts recover
