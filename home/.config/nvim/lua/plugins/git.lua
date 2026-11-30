@@ -26,7 +26,7 @@ function M.toggle_diffview()
   if #lib.views == 0 then
     return vim.cmd("DiffviewOpen")
   end
-  for _, view in ipairs(vim.deepcopy(lib.views)) do
+  for _, view in ipairs(vim.list_slice(lib.views)) do
     view:close()
     lib.dispose_view(view)
   end
