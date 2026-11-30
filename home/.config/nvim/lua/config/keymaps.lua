@@ -301,6 +301,11 @@ map("n", "<leader>gG", function()
   require("plugins.git").open_neogit()
 end, { desc = "Neogit (cwd)" })
 
+-- diffview toggle (open, or close all open views; logic in plugins/git.lua)
+map("n", "<leader>gv", function()
+  require("plugins.git").toggle_diffview()
+end, { desc = "Diffview (toggle)" })
+
 -- git worktree (snacks wrapper in plugins/git.lua)
 map("n", "<leader>gw", function()
   require("plugins.git").worktree_select()
