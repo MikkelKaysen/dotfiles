@@ -4,7 +4,7 @@
 -- neogit + git-worktree.nvim.
 -- The <leader>gg/gG/gw/gW maps in config/keymaps.lua require this module
 -- lazily. No setup is needed for git-worktree (this version has no setup());
--- diffview only exists as a neogit dependency, same as the old config.
+-- diffview is invoked directly (<leader>gv toggle) as well as via neogit.
 -- ---------------------------------------------------------------------------
 
 local Snacks = require("snacks")
@@ -17,6 +17,19 @@ require("neogit").setup({})
 ---@param opts? { cwd?: string }
 function M.open_neogit(opts)
   require("neogit").open(opts)
+end
+
+-- <leader>gv: open Diffview, or close every open Diffview view when any exists.
+-- Closing mirrors Diffview's own close command (view:close + lib.dispose_view).
+function M.toggle_diffview()
+  local lib = require("diffview.lib")
+  if #lib.views == 0 then
+    return vim.cmd("DiffviewOpen")
+  end
+  for _, view in ipairs(vim.deepcopy(lib.views)) do
+    view:close()
+    lib.dispose_view(view)
+  end
 end
 
 -- ---------------------------------------------------------------------------
