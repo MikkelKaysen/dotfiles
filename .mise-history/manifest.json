@@ -233,6 +233,18 @@
       "variants": []
     },
     {
+      "path": "home/.local/share/noctalia/plugins",
+      "autosave": true,
+      "encrypt": false,
+      "variants": []
+    },
+    {
+      "path": "home/.local/state/noctalia/settings.toml",
+      "autosave": true,
+      "encrypt": false,
+      "variants": []
+    },
+    {
       "path": "home/.zshrc",
       "autosave": true,
       "encrypt": false,
@@ -251,6 +263,10 @@
     "home/.config": 448,
     "home/.config/opencode/cli.json": 384,
     "home/.config/zsh/personal/init.zsh.zwc": 292,
-    "home/.config/zsh/personal/nvim.functions.zsh.zwc": 292
+    "home/.config/zsh/personal/nvim.functions.zsh.zwc": 292,
+    "home/.local": 448,
+    "home/.local/share": 448,
+    "home/.local/state": 448,
+    "home/.local/state/noctalia": 448
   }
 }

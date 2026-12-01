@@ -26,3 +26,6 @@ btop() {
   zsh -f "${XDG_CONFIG_HOME:-$HOME/.config}/btop/theme-sync.sh" 2>/dev/null || true
   command btop "$@"
 }
+
+
+
