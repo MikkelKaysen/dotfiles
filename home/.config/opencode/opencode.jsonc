@@ -15,14 +15,6 @@
   ],
   "mcp": {
     "servers": {
-      "filesystem": {
-        "type": "local",
-        "command": [
-          "npx",
-          "-y",
-          "@modelcontextprotocol/server-filesystem",
-        ],
-      },
       "git": {
         "type": "local",
         "command": [
