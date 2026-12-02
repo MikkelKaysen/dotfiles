@@ -1,0 +1,135 @@
+{
+  "name": "minds",
+  "created_at": "2026-12-02T07:03:26.375059421Z",
+  "updated_at": "2026-12-02T07:03:26.37635739Z",
+  "outputs": [
+    {
+      "key": "apple computer inc|color lcd",
+      "match_key": "apple computer inc|color lcd",
+      "name": "eDP-1",
+      "description": "Apple Computer Inc Color LCD",
+      "make": "Apple Computer Inc",
+      "model": "Color LCD",
+      "enabled": true,
+      "mode": "2880x1800@60.00Hz",
+      "width": 2880,
+      "height": 1800,
+      "refresh": 60,
+      "x": -552,
+      "y": -1440,
+      "scale": 1.25,
+      "transform": 0,
+      "bitdepth": 10,
+      "cm": "auto",
+      "sdr_brightness": 1,
+      "sdr_saturation": 1,
+      "sdr_min_luminance": 0.2,
+      "sdr_max_luminance": 80,
+      "min_luminance": 0
+    },
+    {
+      "key": "samsung electric company|ls24a600n|h4zt100156",
+      "match_key": "samsung electric company|ls24a600n|h4zt100156",
+      "name": "DP-7",
+      "description": "Samsung Electric Company LS24A600N H4ZT100156",
+      "make": "Samsung Electric Company",
+      "model": "LS24A600N",
+      "serial": "H4ZT100156",
+      "enabled": true,
+      "mode": "2560x1440@75.00Hz",
+      "width": 2560,
+      "height": 1440,
+      "refresh": 75,
+      "x": 4312,
+      "y": -1440,
+      "scale": 1,
+      "transform": 0,
+      "bitdepth": 8,
+      "cm": "srgb",
+      "sdr_brightness": 1,
+      "sdr_saturation": 1,
+      "sdr_min_luminance": 0.2,
+      "sdr_max_luminance": 80,
+      "min_luminance": 0
+    },
+    {
+      "key": "samsung electric company|ls24a600n|h4zt101357",
+      "match_key": "samsung electric company|ls24a600n|h4zt101357",
+      "name": "DP-14",
+      "description": "Samsung Electric Company LS24A600N H4ZT101357",
+      "make": "Samsung Electric Company",
+      "model": "LS24A600N",
+      "serial": "H4ZT101357",
+      "enabled": true,
+      "mode": "2560x1440@74.97Hz",
+      "width": 2560,
+      "height": 1440,
+      "refresh": 74.97,
+      "x": 1752,
+      "y": -1440,
+      "scale": 1,
+      "transform": 0,
+      "bitdepth": 8,
+      "cm": "srgb",
+      "sdr_brightness": 1,
+      "sdr_saturation": 1,
+      "sdr_min_luminance": 0.2,
+      "sdr_max_luminance": 80,
+      "min_luminance": 0
+    }
+  ],
+  "workspaces": {
+    "enabled": true,
+    "strategy": "manual",
+    "max_workspaces": 6,
+    "group_size": 3,
+    "monitor_order": [
+      "apple computer inc|color lcd",
+      "samsung electric company|ls24a600n|h4zt100156",
+      "samsung electric company|ls24a600n|h4zt101357"
+    ],
+    "rules": [
+      {
+        "workspace": "1",
+        "output_key": "apple computer inc|color lcd",
+        "output_name": "eDP-1",
+        "default": true,
+        "persistent": true
+      },
+      {
+        "workspace": "2",
+        "output_key": "apple computer inc|color lcd",
+        "output_name": "eDP-1"
+      },
+      {
+        "workspace": "3",
+        "output_key": "apple computer inc|color lcd",
+        "output_name": "eDP-1"
+      },
+      {
+        "workspace": "4",
+        "output_key": "desc:Dell Inc. DELL P2416D 07C5368H2DPL",
+        "output_name": "desc:Dell Inc. DELL P2416D 07C5368H2DPL",
+        "default": true,
+        "persistent": true
+      },
+      {
+        "workspace": "5",
+        "output_key": "desc:Dell Inc. DELL P2416D 07C5368H2DPL",
+        "output_name": "desc:Dell Inc. DELL P2416D 07C5368H2DPL"
+      },
+      {
+        "workspace": "6",
+        "output_key": "desc:Dell Inc. DELL P2416D 07C5368H2DPL",
+        "output_name": "desc:Dell Inc. DELL P2416D 07C5368H2DPL"
+      },
+      {
+        "workspace": "name:gaming",
+        "output_key": "desc:Dell Inc. DELL P2416D 07C5368H2DPL",
+        "output_name": "desc:Dell Inc. DELL P2416D 07C5368H2DPL",
+        "default": true
+      }
+    ]
+  },
+  "exec": ""
+}
