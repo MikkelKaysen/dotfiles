@@ -2,8 +2,9 @@
 -- Completion: blink.cmp v2 (main; needs saghen/blink.lib) + LuaSnip +
 -- friendly-snippets (ported from LazyVim's blink + luasnip extras).
 -- Deferred to the first InsertEnter/CmdlineEnter.
--- The Rust fuzzy library is built once with `require('blink.cmp').build():pwait()`
--- (vim.pack has no build hook); see :checkhealth blink.cmp.
+-- The Rust fuzzy library is NOT built automatically (vim.pack has no build hook).
+-- Run `:BlinkBuild` manually after installing or updating blink.cmp, then
+-- check with :checkhealth blink.cmp.
 -- org.nvim's blink source ("Org") is enabled for org buffers only.
 -- ---------------------------------------------------------------------------
 
@@ -102,3 +103,14 @@ vim.api.nvim_create_autocmd({ "InsertEnter", "CmdlineEnter" }, {
   group = vim.api.nvim_create_augroup("rewrite_completion", { clear = true }),
   callback = setup_completion,
 })
+
+-- Manually build blink.cmp's native fuzzy matcher (run after install/update).
+vim.api.nvim_create_user_command("BlinkBuild", function()
+  local ok, blink = pcall(require, "blink.cmp")
+  if not ok then
+    vim.notify("BlinkBuild: blink.cmp is not available: " .. tostring(blink), vim.log.levels.ERROR)
+    return
+  end
+  blink.build():pwait()
+  vim.notify("BlinkBuild: blink.cmp build finished", vim.log.levels.INFO)
+end, { desc = "Build blink.cmp native fuzzy matcher (manual, after install/update)" })
