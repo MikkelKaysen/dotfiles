@@ -76,13 +76,13 @@ zsh = true
 
 [tools]
 usage = "latest"
-bitwarden = "2026.10"
+bitwarden = "latest"
 fnox = "latest"
 age = "latest"
 btop = "latest"
 opencode = "latest"
 bun = "latest"
-node = "lts-krypton"
+node = "lts"
 dotnet = "10"
 terraform = "latest"
 rust = "latest"
@@ -106,7 +106,7 @@ cargo-binstall = "latest"
 eza = "latest"
 uv = "latest"
 codegraph = "latest"
-playwright = "1.65.1"
+playwright = "latest"
 "npm:tokscale" = "latest"
 
 [settings]
