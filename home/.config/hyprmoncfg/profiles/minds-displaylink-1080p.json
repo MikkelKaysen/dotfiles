@@ -1,0 +1,134 @@
+{
+  "name": "minds-displaylink-1080p",
+  "created_at": "2026-12-02T10:57:00.315939272Z",
+  "updated_at": "2026-12-02T10:57:00.3184778Z",
+  "outputs": [
+    {
+      "key": "apple computer inc|color lcd",
+      "match_key": "apple computer inc|color lcd",
+      "name": "eDP-1",
+      "description": "Apple Computer Inc Color LCD",
+      "make": "Apple Computer Inc",
+      "model": "Color LCD",
+      "enabled": true,
+      "mode": "2880x1800@60.00Hz",
+      "width": 2880,
+      "height": 1800,
+      "refresh": 60,
+      "x": 1920,
+      "y": 180,
+      "scale": 1.25,
+      "transform": 0,
+      "bitdepth": 10,
+      "cm": "auto",
+      "sdr_brightness": 1,
+      "sdr_saturation": 1,
+      "sdr_min_luminance": 0.2,
+      "sdr_max_luminance": 80,
+      "min_luminance": 0
+    },
+    {
+      "key": "dell inc.|dell u2414h|292k47bd27kl",
+      "match_key": "dell inc.|dell u2414h|292k47bd27kl",
+      "name": "DVI-I-2",
+      "description": "Dell Inc. DELL U2414H 292K47BD27KL",
+      "make": "Dell Inc.",
+      "model": "DELL U2414H",
+      "serial": "292K47BD27KL",
+      "enabled": true,
+      "mode": "1920x1080@60.00Hz",
+      "width": 1920,
+      "height": 1080,
+      "refresh": 60,
+      "x": 4224,
+      "y": 180,
+      "scale": 1,
+      "transform": 0,
+      "bitdepth": 8,
+      "cm": "srgb",
+      "sdr_brightness": 1,
+      "sdr_saturation": 1,
+      "sdr_min_luminance": 0.2,
+      "sdr_max_luminance": 80,
+      "min_luminance": 0
+    },
+    {
+      "key": "dell inc.|dell u2419h|hg96623",
+      "match_key": "dell inc.|dell u2419h|hg96623",
+      "name": "DVI-I-1",
+      "description": "Dell Inc. DELL U2419H HG96623",
+      "make": "Dell Inc.",
+      "model": "DELL U2419H",
+      "serial": "HG96623",
+      "enabled": true,
+      "mode": "1920x1080@60.00Hz",
+      "width": 1920,
+      "height": 1080,
+      "refresh": 60,
+      "x": 6144,
+      "y": 180,
+      "scale": 1,
+      "transform": 0,
+      "bitdepth": 8,
+      "cm": "srgb",
+      "sdr_brightness": 1,
+      "sdr_saturation": 1,
+      "sdr_min_luminance": 0.2,
+      "sdr_max_luminance": 80,
+      "min_luminance": 0
+    }
+  ],
+  "workspaces": {
+    "enabled": true,
+    "strategy": "manual",
+    "max_workspaces": 6,
+    "group_size": 3,
+    "monitor_order": [
+      "apple computer inc|color lcd",
+      "dell inc.|dell u2419h|hg96623",
+      "dell inc.|dell u2414h|292k47bd27kl"
+    ],
+    "rules": [
+      {
+        "workspace": "1",
+        "output_key": "apple computer inc|color lcd",
+        "output_name": "eDP-1",
+        "default": true,
+        "persistent": true
+      },
+      {
+        "workspace": "2",
+        "output_key": "apple computer inc|color lcd",
+        "output_name": "eDP-1"
+      },
+      {
+        "workspace": "3",
+        "output_key": "apple computer inc|color lcd",
+        "output_name": "eDP-1"
+      },
+      {
+        "workspace": "4",
+        "output_key": "apple computer inc|color lcd",
+        "output_name": "eDP-1",
+        "persistent": true
+      },
+      {
+        "workspace": "5",
+        "output_key": "apple computer inc|color lcd",
+        "output_name": "eDP-1"
+      },
+      {
+        "workspace": "6",
+        "output_key": "apple computer inc|color lcd",
+        "output_name": "eDP-1"
+      },
+      {
+        "workspace": "name:gaming",
+        "output_key": "apple computer inc|color lcd",
+        "output_name": "eDP-1",
+        "default": true
+      }
+    ]
+  },
+  "exec": ""
+}
