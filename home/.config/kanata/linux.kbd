@@ -2,9 +2,19 @@
 ;; Applies to every keyboard EXCEPT the MoErgo Glove80, which keeps its own
 ;; ZMK layers / home-row mods untouched.
 ;;
-;; Gaming mode: tap ScrollLock (slck) toggles the `gaming` layer.
+;; Gaming mode: tap ScrollLock (slck) toggles the `gaming` layer manually.
+;; Hyprland (config/gaming.lua) also auto-arms it via the `gaming-auto`
+;; virtual key while a game is running. That needs kanata's TCP control
+;; port, enabled on the systemd unit (--port 127.0.0.1:7070; source of
+;; truth: ~/.config/mise/config.desktop.toml).
 ;; In `gaming` the home row emits plain letters (no mods) and CapsLock
 ;; still emits Left Ctrl. Tap ScrollLock again to return to base.
+;;
+;; Side chording: while a home-row mod on one side is held (resolved past
+;; its hold timeout), the `lmods`/`rmods` layer arms and the other home-row
+;; keys on that side act as plain modifiers immediately (e.g. hold a =
+;; Super, press f = Shift -> Super+Shift). The bilateral $lhs/$rhs early
+;; tap lists are kept, so fast same-hand rolls still type letters.
 ;;
 ;; Timings mirror github.com/sunaku/glove80-keymaps @ v52, DIFFICULTY_LEVEL 0:
 ;;   TAPPING_RESOLUTION 150 -> index 180 / middle 210 / ring 240 / pinky 270 ms
@@ -34,20 +44,35 @@
   rhs ( 6 7 8 9 0 y u i o p h j k l scln n m , . / )
 )
 
+(defvirtualkeys
+  ;; Auto-driven by Hyprland while a game is running (see config/gaming.lua).
+  gaming-auto (layer-while-held gaming)
+)
+
 (deflayer base
   lctl
 
-  (tap-hold-tap-keys 300 270 a    lmet $lhs (require-prior-idle 150))
-  (tap-hold-tap-keys 300 240 s    lalt $lhs (require-prior-idle 150))
-  (tap-hold-tap-keys 300 210 d    lctl $lhs (require-prior-idle 150))
-  (tap-hold-tap-keys 300 180 f    lsft $lhs (require-prior-idle 150))
+  (tap-hold-tap-keys 300 270 a    (multi lmet (layer-while-held lmods)) $lhs (require-prior-idle 150))
+  (tap-hold-tap-keys 300 240 s    (multi lalt (layer-while-held lmods)) $lhs (require-prior-idle 150))
+  (tap-hold-tap-keys 300 210 d    (multi lctl (layer-while-held lmods)) $lhs (require-prior-idle 150))
+  (tap-hold-tap-keys 300 180 f    (multi lsft (layer-while-held lmods)) $lhs (require-prior-idle 150))
 
-  (tap-hold-tap-keys 300 180 j    rsft $rhs (require-prior-idle 150))
-  (tap-hold-tap-keys 300 210 k    rctl $rhs (require-prior-idle 150))
-  (tap-hold-tap-keys 300 240 l    ralt $rhs (require-prior-idle 150))
-  (tap-hold-tap-keys 300 270 scln rmet $rhs (require-prior-idle 150))
+  (tap-hold-tap-keys 300 180 j    (multi rsft (layer-while-held rmods)) $rhs (require-prior-idle 150))
+  (tap-hold-tap-keys 300 210 k    (multi rctl (layer-while-held rmods)) $rhs (require-prior-idle 150))
+  (tap-hold-tap-keys 300 240 l    (multi ralt (layer-while-held rmods)) $rhs (require-prior-idle 150))
+  (tap-hold-tap-keys 300 270 scln (multi rmet (layer-while-held rmods)) $rhs (require-prior-idle 150))
 
   (layer-toggle gaming)
+)
+
+;; Armed while any left home-row mod is held; other left home keys act as plain mods.
+(deflayer lmods
+  _  lmet lalt lctl lsft   _ _ _ _ _
+)
+
+;; Armed while any right home-row mod is held; other right home keys act as plain mods.
+(deflayer rmods
+  _  _ _ _ _   rsft rctl ralt rmet _
 )
 
 ;; Gaming mode: ScrollLock toggles this layer on/off.

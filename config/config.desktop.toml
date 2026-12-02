@@ -37,7 +37,7 @@ password   optional                    pam_gnome_keyring.so use_authtok
 
 [bootstrap.linux.systemd.units.kanata]
 description = "Kanata keyboard remapper"
-exec_start = "/usr/bin/kanata --cfg %h/.config/kanata/linux.kbd --no-wait"
+exec_start = "/usr/bin/kanata --cfg %h/.config/kanata/linux.kbd --no-wait --port 127.0.0.1:7070"
 restart = "on-failure"
 restart_sec = "3"
 
