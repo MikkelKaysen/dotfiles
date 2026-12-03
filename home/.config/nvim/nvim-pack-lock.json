@@ -5,15 +5,15 @@
       "src": "https://github.com/L3MON4D3/LuaSnip.git"
     },
     "SchemaStore.nvim": {
-      "rev": "b3025386000bbaacb3d63565011f33e726084116",
+      "rev": "2f2e148685edd0ad9045b652ae0ce6a94bc94a4a",
       "src": "https://github.com/b0o/SchemaStore.nvim.git"
     },
     "blink.cmp": {
-      "rev": "775f04214f163b3f8e0f0e464b5b437a363485e4",
+      "rev": "01616693cc874c7a1e3fd5c79c06a62a174bfcf0",
       "src": "https://github.com/saghen/blink.cmp.git"
     },
     "blink.lib": {
-      "rev": "5c8115d95a46aaaf5097fb375d9ef934de0da8d4",
+      "rev": "e53ebc7dbb1794c97788c85c7c6100c0403ff586",
       "src": "https://github.com/saghen/blink.lib.git"
     },
     "bufferline.nvim": {
@@ -25,7 +25,7 @@
       "src": "https://github.com/catppuccin/nvim.git"
     },
     "conform.nvim": {
-      "rev": "016802de402556da54c36bd7359b441266b01cdd",
+      "rev": "3b3a6a296e1bb25ae31d7f41db53be7913a3ed82",
       "src": "https://github.com/stevearc/conform.nvim.git"
     },
     "diffview.nvim": {
@@ -45,7 +45,7 @@
       "src": "https://github.com/polarmutex/git-worktree.nvim.git"
     },
     "gitsigns.nvim": {
-      "rev": "166c03131e6a3528f692dd89f37668d991f17baa",
+      "rev": "68ba77c0a12f4b9527fa74fb6be9a34358a88bf3",
       "src": "https://github.com/lewis6991/gitsigns.nvim.git"
     },
     "grug-far.nvim": {
@@ -73,7 +73,7 @@
       "src": "https://github.com/mason-org/mason.nvim.git"
     },
     "mini.ai": {
-      "rev": "98a5d73937930a2bb08129020601ab8d5016d706",
+      "rev": "813d10a43d5d4eda4816e6a27eb6bf6250f75ea8",
       "src": "https://github.com/nvim-mini/mini.ai.git"
     },
     "mini.animate": {
@@ -93,11 +93,11 @@
       "src": "https://github.com/nvim-mini/mini.surround.git"
     },
     "neogit": {
-      "rev": "0468adaa4af22ede35c0df6bdd81e93a9c217733",
+      "rev": "3e5ed653d095f2c822cf44a6c471229cfa865c91",
       "src": "https://github.com/NeogitOrg/neogit.git"
     },
     "neorg": {
-      "rev": "a09e0bb9b32e2d0406d4503ae8c1a7ad2ca83eae",
+      "rev": "6fda795b0108c92840fd32db6d5dd54e7f997fa8",
       "src": "https://github.com/nvim-neorg/neorg.git"
     },
     "noice.nvim": {
@@ -113,15 +113,15 @@
       "src": "https://github.com/mfussenegger/nvim-lint.git"
     },
     "nvim-lspconfig": {
-      "rev": "76f4cafc49677a34dc8ad8142b773d78ab4a041e",
+      "rev": "06aa01dd2fbc5ae0b0da17789c04d1a2c793e731",
       "src": "https://github.com/neovim/nvim-lspconfig.git"
     },
     "nvim-nio": {
-      "rev": "5a3a06e5df34f1b4fc1500622b10620c49c60da6",
+      "rev": "edcc181a875301dd21840189aa2f2f9ad69fc172",
       "src": "https://github.com/nvim-neotest/nvim-nio.git"
     },
     "nvim-treesitter": {
-      "rev": "ff9ed1238a7ddc18bdce65b5ef94e62b441fb5f1",
+      "rev": "d3b72927d068ca6d30a7e2abf2eea660a14414a9",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter.git"
     },
     "nvim-treesitter-textobjects": {
@@ -133,19 +133,19 @@
       "src": "https://github.com/windwp/nvim-ts-autotag.git"
     },
     "org.nvim": {
-      "rev": "f99d70890498bde9cbe8a2c6d143058de7ecc7d6",
+      "rev": "b0478c13f4c2ba1246f35657e3841d70524b0456",
       "src": "https://github.com/xheisenbugx/org.nvim.git"
     },
     "orgmode": {
-      "rev": "08c3ea6ca3745d49435378cddfa93d06e0b39574",
+      "rev": "65eed3046dd599f20392bc8b1ec87e98f2eb492c",
       "src": "https://github.com/nvim-orgmode/orgmode.git"
     },
     "overseer.nvim": {
-      "rev": "a93d9f6d6defdac4bcd6d2c8ba988650e42e0a0e",
+      "rev": "cee39c5d6f28285ea739c036f62a220555b09d59",
       "src": "https://github.com/stevearc/overseer.nvim.git"
     },
     "pathlib.nvim": {
-      "rev": "57e5598af6fe253761c1b48e0b59b7cd6699e2c1",
+      "rev": "a0d3dbbe00ce6a546426b1aed3838a82fe6bfc42",
       "src": "https://github.com/pysan3/pathlib.nvim.git"
     },
     "persistence.nvim": {
@@ -157,7 +157,7 @@
       "src": "https://github.com/nvim-lua/plenary.nvim.git"
     },
     "render-markdown.nvim": {
-      "rev": "a67f826164c38c836fc6060f32b275c4c43317a7",
+      "rev": "d0eec75532054052517b493f70d9e804fb40a35c",
       "src": "https://github.com/MeanderingProgrammer/render-markdown.nvim.git"
     },
     "snacks.nvim": {
