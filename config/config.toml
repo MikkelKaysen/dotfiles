@@ -108,6 +108,7 @@ uv = "latest"
 codegraph = "latest"
 playwright = "latest"
 "npm:tokscale" = "latest"
+"cargo:gitnr" = "latest"
 
 [settings]
 minimum_release_age = "12h"
