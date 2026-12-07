@@ -52,10 +52,6 @@
       "rev": "91b7e58b6ffc6ddad5acb7a7c1df21257724449e",
       "src": "https://github.com/MagicDuck/grug-far.nvim.git"
     },
-    "lua-utils.nvim": {
-      "rev": "e565749421f4bbb5d2e85e37c3cef9d56553d8bd",
-      "src": "https://github.com/nvim-neorg/lua-utils.nvim.git"
-    },
     "lualine.nvim": {
       "rev": "221ce6b2d999187044529f49da6554a92f740a96",
       "src": "https://github.com/nvim-lualine/lualine.nvim.git"
@@ -71,10 +67,6 @@
     "mason.nvim": {
       "rev": "2a6940af80375532e5e9e7c1f2fc6319a1b7a69d",
       "src": "https://github.com/mason-org/mason.nvim.git"
-    },
-    "mini.ai": {
-      "rev": "813d10a43d5d4eda4816e6a27eb6bf6250f75ea8",
-      "src": "https://github.com/nvim-mini/mini.ai.git"
     },
     "mini.animate": {
       "rev": "e9c962aaa2c51e856ba7efd553eeaab965e782ad",
@@ -96,10 +88,6 @@
       "rev": "08e2f8f47de81ec9936633008ae6bbd9327a5fc5",
       "src": "https://github.com/NeogitOrg/neogit.git"
     },
-    "neorg": {
-      "rev": "6fda795b0108c92840fd32db6d5dd54e7f997fa8",
-      "src": "https://github.com/nvim-neorg/neorg.git"
-    },
     "noice.nvim": {
       "rev": "7bfd942445fb63089b59f97ca487d605e715f155",
       "src": "https://github.com/folke/noice.nvim.git"
@@ -115,10 +103,6 @@
     "nvim-lspconfig": {
       "rev": "06aa01dd2fbc5ae0b0da17789c04d1a2c793e731",
       "src": "https://github.com/neovim/nvim-lspconfig.git"
-    },
-    "nvim-nio": {
-      "rev": "edcc181a875301dd21840189aa2f2f9ad69fc172",
-      "src": "https://github.com/nvim-neotest/nvim-nio.git"
     },
     "nvim-treesitter": {
       "rev": "5cd21b87616e532f40c0dea11ec35b42e3301d17",
@@ -136,17 +120,9 @@
       "rev": "7e7b6ce7b7026817fd3c8951e795c3c8175080b8",
       "src": "https://github.com/xheisenbugx/org.nvim.git"
     },
-    "orgmode": {
-      "rev": "65eed3046dd599f20392bc8b1ec87e98f2eb492c",
-      "src": "https://github.com/nvim-orgmode/orgmode.git"
-    },
     "overseer.nvim": {
       "rev": "cee39c5d6f28285ea739c036f62a220555b09d59",
       "src": "https://github.com/stevearc/overseer.nvim.git"
-    },
-    "pathlib.nvim": {
-      "rev": "a0d3dbbe00ce6a546426b1aed3838a82fe6bfc42",
-      "src": "https://github.com/pysan3/pathlib.nvim.git"
     },
     "persistence.nvim": {
       "rev": "b20b2a7887bd39c1a356980b45e03250f3dce49c",
