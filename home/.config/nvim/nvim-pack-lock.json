@@ -5,11 +5,11 @@
       "src": "https://github.com/L3MON4D3/LuaSnip.git"
     },
     "SchemaStore.nvim": {
-      "rev": "2f2e148685edd0ad9045b652ae0ce6a94bc94a4a",
+      "rev": "29a31ff8c72c34590cac43af55e954cd9c19d830",
       "src": "https://github.com/b0o/SchemaStore.nvim.git"
     },
     "blink.cmp": {
-      "rev": "01616693cc874c7a1e3fd5c79c06a62a174bfcf0",
+      "rev": "548789e0c5c799405d78fca3c89b2f855c1e5d10",
       "src": "https://github.com/saghen/blink.cmp.git"
     },
     "blink.lib": {
@@ -45,7 +45,7 @@
       "src": "https://github.com/polarmutex/git-worktree.nvim.git"
     },
     "gitsigns.nvim": {
-      "rev": "68ba77c0a12f4b9527fa74fb6be9a34358a88bf3",
+      "rev": "3a807e2df9b8cf65997d49d41842d6229b484eed",
       "src": "https://github.com/lewis6991/gitsigns.nvim.git"
     },
     "grug-far.nvim": {
@@ -93,7 +93,7 @@
       "src": "https://github.com/nvim-mini/mini.surround.git"
     },
     "neogit": {
-      "rev": "3e5ed653d095f2c822cf44a6c471229cfa865c91",
+      "rev": "08e2f8f47de81ec9936633008ae6bbd9327a5fc5",
       "src": "https://github.com/NeogitOrg/neogit.git"
     },
     "neorg": {
@@ -121,7 +121,7 @@
       "src": "https://github.com/nvim-neotest/nvim-nio.git"
     },
     "nvim-treesitter": {
-      "rev": "d3b72927d068ca6d30a7e2abf2eea660a14414a9",
+      "rev": "5cd21b87616e532f40c0dea11ec35b42e3301d17",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter.git"
     },
     "nvim-treesitter-textobjects": {
@@ -133,7 +133,7 @@
       "src": "https://github.com/windwp/nvim-ts-autotag.git"
     },
     "org.nvim": {
-      "rev": "b0478c13f4c2ba1246f35657e3841d70524b0456",
+      "rev": "7e7b6ce7b7026817fd3c8951e795c3c8175080b8",
       "src": "https://github.com/xheisenbugx/org.nvim.git"
     },
     "orgmode": {
