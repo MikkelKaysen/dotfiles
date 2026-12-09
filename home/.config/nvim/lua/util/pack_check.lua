@@ -12,6 +12,7 @@ local M = {}
 local MAX_CONCURRENCY = 8
 local INTERVAL = 24 * 60 * 60
 local DAILY_DELAY = 5000
+local FETCH_TIMEOUT_MS = 60 * 1000
 
 local inflight = nil
 
@@ -64,29 +65,60 @@ local function collect_targets()
   return targets
 end
 
--- Calls settle(target, err, remote_rev). remote_rev is set only when it differs.
+-- Calls settle(target, err, remote_rev) exactly once, on the main loop.
+-- remote_rev is set only when it differs from the installed revision.
 local function check_one(target, settle)
   if not target.rev then
-    return settle(target, "unknown installed revision")
+    return vim.schedule(function()
+      settle(target, "unknown installed revision")
+    end)
   end
 
-  vim.system({ "git", "fetch", "--quiet", "origin" }, { cwd = target.path, text = true }, function(fetch)
+  local function on_rev_parse(rp)
+    if rp.code ~= 0 then
+      return settle(target, rp.code == 124 and "rev-parse timed out" or "rev-parse failed")
+    end
+
+    local remote = vim.trim(rp.stdout or "")
+    if remote == "" then
+      return settle(target, "empty FETCH_HEAD")
+    end
+    settle(target, nil, remote ~= target.rev and remote or nil)
+  end
+
+  local function on_fetch(fetch)
+    if fetch.code == 124 then
+      return settle(target, "fetch timed out")
+    end
     if fetch.code ~= 0 then
       return settle(target, "fetch failed")
     end
 
-    vim.system({ "git", "rev-parse", "--verify", "FETCH_HEAD" }, { cwd = target.path, text = true }, function(rp)
-      if rp.code ~= 0 then
-        return settle(target, "rev-parse failed")
+    -- Starting the second process can throw; settle that as this plugin's failure.
+    local ok, err = pcall(
+      vim.system,
+      { "git", "rev-parse", "--verify", "FETCH_HEAD" },
+      { cwd = target.path, text = true },
+      function(rp)
+        vim.schedule(function()
+          on_rev_parse(rp)
+        end)
       end
+    )
+    if not ok then
+      settle(target, "rev-parse start failed: " .. tostring(err))
+    end
+  end
 
-      local remote = vim.trim(rp.stdout or "")
-      if remote == "" then
-        return settle(target, "empty FETCH_HEAD")
-      end
-      settle(target, nil, remote ~= target.rev and remote or nil)
-    end)
-  end)
+  vim.system(
+    { "git", "fetch", "--quiet", "origin" },
+    { cwd = target.path, text = true, timeout = FETCH_TIMEOUT_MS },
+    function(fetch)
+      vim.schedule(function()
+        on_fetch(fetch)
+      end)
+    end
+  )
 end
 
 -- Runs checks with at most MAX_CONCURRENCY in flight. finish(results) is
@@ -153,11 +185,16 @@ function M.check(callback)
   inflight = job
 
   local ok, targets = pcall(collect_targets)
+  local collect_err = nil
   if not ok then
+    collect_err = targets
     targets = {}
   end
 
   run_checks(targets, function(results)
+    if collect_err then
+      results.failed[#results.failed + 1] = { name = "vim.pack", reason = tostring(collect_err) }
+    end
     table.sort(results.updates)
     table.sort(results.failed, function(a, b)
       return a.name < b.name
@@ -262,7 +299,5 @@ function M.update(force)
     end
   end)
 end
-
-M._names_of = names_of
 
 return M
