@@ -42,3 +42,6 @@ require("plugins.lsp.languages")
 
 -- formatting / linting / tasks
 require("plugins.formatting")
+
+-- daily background plugin update check (silent unless updates/failures)
+require("util.pack_check").schedule_daily()
