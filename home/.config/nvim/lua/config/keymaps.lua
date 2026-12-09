@@ -100,11 +100,14 @@ map("n", "gcO", "O<esc>Vcx<esc><cmd>normal gcc<cr>fxa<bs>", { desc = "Add Commen
 
 -- packages (replaces <leader>l Lazy)
 map("n", "<leader>Pu", function()
-  vim.pack.update()
+  require("util.pack_check").update(false)
 end, { desc = "Update Plugins" })
 map("n", "<leader>PU", function()
-  vim.pack.update(nil, { force = true })
+  require("util.pack_check").update(true)
 end, { desc = "Update Plugins without review prompt" })
+map("n", "<leader>Ps", function()
+  require("util.pack_check").report()
+end, { desc = "Check Plugin Updates" })
 map("n", "<leader>PM", function()
   local ok_registry, registry = pcall(require, "mason-registry")
   if not ok_registry or not registry then
