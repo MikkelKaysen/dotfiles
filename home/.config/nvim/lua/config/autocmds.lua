@@ -131,3 +131,36 @@ vim.api.nvim_create_autocmd({ "BufWritePre" }, {
     vim.fn.mkdir(vim.fn.fnamemodify(file, ":p:h"), "p")
   end,
 })
+
+-- one summary notification after a burst of PackChanged(update) events
+local pack_updated = {}
+local pack_timer = vim.uv.new_timer()
+vim.api.nvim_create_autocmd("PackChanged", {
+  group = augroup("pack_changed"),
+  callback = function(event)
+    local data = event.data or {}
+    if data.kind ~= "update" then
+      return
+    end
+
+    pack_updated[#pack_updated + 1] = (data.spec and data.spec.name) or data.path or "unknown"
+    pack_timer:stop()
+    pack_timer:start(
+      500,
+      0,
+      vim.schedule_wrap(function()
+        local names = pack_updated
+        pack_updated = {}
+        if #names == 0 then
+          return
+        end
+        table.sort(names)
+        vim.notify(
+          ("Updated %d plugin(s): %s"):format(#names, table.concat(names, ", ")),
+          vim.log.levels.INFO,
+          { title = "vim.pack" }
+        )
+      end)
+    )
+  end,
+})
