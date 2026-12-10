@@ -26,7 +26,7 @@ local REMOTE_REFS = {
 local inflight = nil
 
 local function notify(msg, level)
-  vim.notify(msg, level or vim.log.levels.INFO, { title = "vim.pack", replace = NOTIFY_ID })
+  vim.notify(msg, level or vim.log.levels.INFO, { title = "vim.pack", id = NOTIFY_ID })
 end
 
 local function state_file()
@@ -136,12 +136,16 @@ local function check_one(target, settle)
     if head == "" then
       return done("empty HEAD")
     end
-    resolve_remote(target, 1, guard(function(remote)
-      if not remote then
-        return done("no usable remote default branch ref")
-      end
-      done(nil, remote ~= head and remote or nil)
-    end))
+    resolve_remote(
+      target,
+      1,
+      guard(function(remote)
+        if not remote then
+          return done("no usable remote default branch ref")
+        end
+        done(nil, remote ~= head and remote or nil)
+      end)
+    )
   end
 
   local function on_fetch(res)
@@ -154,12 +158,15 @@ local function check_one(target, settle)
     git(target, { "git", "rev-parse", "--verify", "HEAD" }, guard(on_head))
   end
 
+  local fetch_handler = guard(on_fetch)
   local ok, err = pcall(vim.system, { "git", "fetch", "--quiet", "origin" }, {
     cwd = target.path,
     text = true,
     timeout = FETCH_TIMEOUT_MS,
   }, function(res)
-    vim.schedule(guard(on_fetch(res)))
+    vim.schedule(function()
+      fetch_handler(res)
+    end)
   end)
   if not ok then
     done("fetch start failed: " .. tostring(err))
@@ -287,10 +294,7 @@ function M.schedule_daily()
     M.check(function(results)
       if #results.updates > 0 then
         notify(
-          ("%d plugin update(s) available: %s. Press <leader>Pu to review."):format(
-            #results.updates,
-            names_of(results)
-          ),
+          ("%d plugin update(s) available: %s. Press <leader>Pu to review."):format(#results.updates, names_of(results)),
           vim.log.levels.INFO
         )
       end
@@ -309,10 +313,7 @@ function M.report()
       notify(failure_message(results.failed), vim.log.levels.WARN)
     elseif #results.updates > 0 then
       notify(
-        ("%d plugin update(s) available: %s. Press <leader>Pu to review."):format(
-          #results.updates,
-          names_of(results)
-        ),
+        ("%d plugin update(s) available: %s. Press <leader>Pu to review."):format(#results.updates, names_of(results)),
         vim.log.levels.INFO
       )
     else
@@ -335,15 +336,9 @@ function M.update(force)
     end
 
     if force then
-      notify(
-        ("Updating %d plugin(s): %s…"):format(#results.updates, names_of(results)),
-        vim.log.levels.INFO
-      )
+      notify(("Updating %d plugin(s): %s…"):format(#results.updates, names_of(results)), vim.log.levels.INFO)
     else
-      notify(
-        ("%d update(s) found — opening review…"):format(#results.updates),
-        vim.log.levels.INFO
-      )
+      notify(("%d update(s) found — opening review…"):format(#results.updates), vim.log.levels.INFO)
     end
 
     -- Canceling the interactive review is not an error and stays silent.
@@ -355,7 +350,5 @@ function M.update(force)
     end
   end)
 end
-
-M.NOTIFY_ID = NOTIFY_ID
 
 return M

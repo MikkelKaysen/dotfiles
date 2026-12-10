@@ -132,6 +132,49 @@ vim.api.nvim_create_autocmd({ "BufWritePre" }, {
   end,
 })
 
+-- Shared notification identity for all vim.pack messages (see util/pack_check.lua).
+local PACK_NOTIFY_ID = "rewrite_vim_pack_update"
+
+-- "Updating N plugin(s)" once the user confirms the review (PackChangedPre is bulk,
+-- so names are collected and deduplicated, then reported after a short quiet period).
+local pack_pending = {}
+local pack_pending_order = {}
+local pack_pre_timer = vim.uv.new_timer()
+vim.api.nvim_create_autocmd("PackChangedPre", {
+  group = augroup("pack_changed_pre"),
+  callback = function(event)
+    local data = event.data or {}
+    if data.kind ~= "update" then
+      return
+    end
+
+    local name = (data.spec and data.spec.name) or data.path or "unknown"
+    if not pack_pending[name] then
+      pack_pending[name] = true
+      pack_pending_order[#pack_pending_order + 1] = name
+    end
+    pack_pre_timer:stop()
+    pack_pre_timer:start(
+      200,
+      0,
+      vim.schedule_wrap(function()
+        local names = pack_pending_order
+        pack_pending = {}
+        pack_pending_order = {}
+        if #names == 0 then
+          return
+        end
+        table.sort(names)
+        vim.notify(
+          ("Updating %d plugin(s): %s…"):format(#names, table.concat(names, ", ")),
+          vim.log.levels.INFO,
+          { title = "vim.pack", id = PACK_NOTIFY_ID }
+        )
+      end)
+    )
+  end,
+})
+
 -- one summary notification after a burst of PackChanged(update) events
 local pack_updated = {}
 local pack_timer = vim.uv.new_timer()
@@ -158,7 +201,7 @@ vim.api.nvim_create_autocmd("PackChanged", {
         vim.notify(
           ("Updated %d plugin(s): %s"):format(#names, table.concat(names, ", ")),
           vim.log.levels.INFO,
-          { title = "vim.pack" }
+          { title = "vim.pack", id = PACK_NOTIFY_ID }
         )
       end)
     )
