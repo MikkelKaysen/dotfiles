@@ -1,11 +1,11 @@
 {
   "plugins": {
     "LuaSnip": {
-      "rev": "0abc8f390b278c3b4aabc4c004ac8a088b65cf24",
+      "rev": "8f449f085441b134cc7c14f7b4cb55b881f6871a",
       "src": "https://github.com/L3MON4D3/LuaSnip.git"
     },
     "SchemaStore.nvim": {
-      "rev": "39aed302504aea76c9f42d8e8673a17a0ecfc4e7",
+      "rev": "966d58c6cf5007a5ba3f668956a8a14c98aac34a",
       "src": "https://github.com/b0o/SchemaStore.nvim.git"
     },
     "blink.cmp": {
@@ -25,7 +25,7 @@
       "src": "https://github.com/catppuccin/nvim.git"
     },
     "conform.nvim": {
-      "rev": "3b3a6a296e1bb25ae31d7f41db53be7913a3ed82",
+      "rev": "a4938f667f36de219b97becb363c6d2296150ef2",
       "src": "https://github.com/stevearc/conform.nvim.git"
     },
     "diffview.nvim": {
@@ -117,11 +117,11 @@
       "src": "https://github.com/windwp/nvim-ts-autotag.git"
     },
     "org.nvim": {
-      "rev": "7e7b6ce7b7026817fd3c8951e795c3c8175080b8",
+      "rev": "5d19fc2a5371023ce8569050eeef7d8cb5c1b438",
       "src": "https://github.com/xheisenbugx/org.nvim.git"
     },
     "overseer.nvim": {
-      "rev": "cee39c5d6f28285ea739c036f62a220555b09d59",
+      "rev": "0c2e3e4d78ef2a816a994389146ffcdeebb8938c",
       "src": "https://github.com/stevearc/overseer.nvim.git"
     },
     "persistence.nvim": {
