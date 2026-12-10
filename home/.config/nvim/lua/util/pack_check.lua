@@ -1,10 +1,13 @@
 -- ---------------------------------------------------------------------------
 -- Plugin update checks for vim.pack.
 -- - check(): fetches origin for each default-branch plugin (async, max 8 at a
---   time) and compares FETCH_HEAD with the installed revision. Concurrent
---   callers join the in-flight check instead of starting another one.
+--   time), then compares the checked-out HEAD with the remote default-branch
+--   revision (origin/HEAD, falling back to origin/main, origin/master).
+--   Concurrent callers join the in-flight check instead of starting another.
 -- - schedule_daily(): silent background check, at most once per 24h.
--- - update(force): check, report problems, then run vim.pack.update().
+-- - update(force): check, report progress/results, then run vim.pack.update().
+-- All user-facing messages share one notification id so they replace each
+-- other instead of stacking.
 -- ---------------------------------------------------------------------------
 
 local M = {}
@@ -13,8 +16,18 @@ local MAX_CONCURRENCY = 8
 local INTERVAL = 24 * 60 * 60
 local DAILY_DELAY = 5000
 local FETCH_TIMEOUT_MS = 60 * 1000
+local NOTIFY_ID = "rewrite_vim_pack_update"
+local REMOTE_REFS = {
+  "refs/remotes/origin/HEAD^{commit}",
+  "refs/remotes/origin/main^{commit}",
+  "refs/remotes/origin/master^{commit}",
+}
 
 local inflight = nil
+
+local function notify(msg, level)
+  vim.notify(msg, level or vim.log.levels.INFO, { title = "vim.pack", replace = NOTIFY_ID })
+end
 
 local function state_file()
   local dir = vim.fn.stdpath("state")
@@ -58,67 +71,99 @@ local function collect_targets()
       targets[#targets + 1] = {
         name = spec.name or plugin.path,
         path = plugin.path,
-        rev = plugin.rev,
       }
     end
   end
   return targets
 end
 
--- Calls settle(target, err, remote_rev) exactly once, on the main loop.
--- remote_rev is set only when it differs from the installed revision.
-local function check_one(target, settle)
-  if not target.rev then
-    return vim.schedule(function()
-      settle(target, "unknown installed revision")
+-- Runs one git command asynchronously. cb(res) is always called once on the
+-- main loop, including when the process cannot be started (res.code = -1).
+local function git(target, args, cb)
+  local ok, err = pcall(vim.system, args, { cwd = target.path, text = true, timeout = FETCH_TIMEOUT_MS }, function(res)
+    vim.schedule(function()
+      cb(res)
+    end)
+  end)
+  if not ok then
+    vim.schedule(function()
+      cb({ code = -1, stderr = "start failed: " .. tostring(err) })
     end)
   end
+end
 
-  local function on_rev_parse(rp)
-    if rp.code ~= 0 then
-      return settle(target, rp.code == 124 and "rev-parse timed out" or "rev-parse failed")
+-- Tries the remote default-branch refs in order; cb(rev or nil).
+local function resolve_remote(target, idx, cb)
+  if idx > #REMOTE_REFS then
+    return cb(nil)
+  end
+  git(target, { "git", "rev-parse", "--verify", REMOTE_REFS[idx] }, function(res)
+    local rev = vim.trim(res.stdout or "")
+    if res.code == 0 and rev ~= "" then
+      return cb(rev)
     end
+    resolve_remote(target, idx + 1, cb)
+  end)
+end
 
-    local remote = vim.trim(rp.stdout or "")
-    if remote == "" then
-      return settle(target, "empty FETCH_HEAD")
+-- Calls settle(target, err, remote_rev) exactly once, on the main loop.
+-- remote_rev is set only when it differs from the checked-out HEAD.
+local function check_one(target, settle)
+  local settled = false
+  local function done(err, remote)
+    if settled then
+      return
     end
-    settle(target, nil, remote ~= target.rev and remote or nil)
+    settled = true
+    settle(target, err, remote)
   end
 
-  local function on_fetch(fetch)
-    if fetch.code == 124 then
-      return settle(target, "fetch timed out")
-    end
-    if fetch.code ~= 0 then
-      return settle(target, "fetch failed")
-    end
-
-    -- Starting the second process can throw; settle that as this plugin's failure.
-    local ok, err = pcall(
-      vim.system,
-      { "git", "rev-parse", "--verify", "FETCH_HEAD" },
-      { cwd = target.path, text = true },
-      function(rp)
-        vim.schedule(function()
-          on_rev_parse(rp)
-        end)
+  -- Any error inside a callback settles this plugin as failed instead of hanging.
+  local function guard(fn)
+    return function(...)
+      local ok, err = pcall(fn, ...)
+      if not ok then
+        done("internal error: " .. tostring(err))
       end
-    )
-    if not ok then
-      settle(target, "rev-parse start failed: " .. tostring(err))
     end
   end
 
-  vim.system(
-    { "git", "fetch", "--quiet", "origin" },
-    { cwd = target.path, text = true, timeout = FETCH_TIMEOUT_MS },
-    function(fetch)
-      vim.schedule(function()
-        on_fetch(fetch)
-      end)
+  local function on_head(res)
+    if res.code ~= 0 then
+      return done("rev-parse HEAD failed")
     end
-  )
+    local head = vim.trim(res.stdout or "")
+    if head == "" then
+      return done("empty HEAD")
+    end
+    resolve_remote(target, 1, guard(function(remote)
+      if not remote then
+        return done("no usable remote default branch ref")
+      end
+      done(nil, remote ~= head and remote or nil)
+    end))
+  end
+
+  local function on_fetch(res)
+    if res.code == 124 then
+      return done("fetch timed out")
+    end
+    if res.code ~= 0 then
+      return done("fetch failed")
+    end
+    git(target, { "git", "rev-parse", "--verify", "HEAD" }, guard(on_head))
+  end
+
+  local ok, err = pcall(vim.system, { "git", "fetch", "--quiet", "origin" }, {
+    cwd = target.path,
+    text = true,
+    timeout = FETCH_TIMEOUT_MS,
+  }, function(res)
+    vim.schedule(guard(on_fetch(res)))
+  end)
+  if not ok then
+    done("fetch start failed: " .. tostring(err))
+  end
 end
 
 -- Runs checks with at most MAX_CONCURRENCY in flight. finish(results) is
@@ -163,7 +208,7 @@ local function run_checks(targets, finish)
 
       local ok, err = pcall(check_one, target, settle)
       if not ok then
-        settle(target, tostring(err))
+        settle(target, "check failed: " .. tostring(err))
       end
     end
   end
@@ -207,7 +252,7 @@ function M.check(callback)
     for _, cb in ipairs(job.callbacks) do
       local cb_ok, cb_err = pcall(cb, results)
       if not cb_ok then
-        vim.notify(("pack_check callback failed: %s"):format(cb_err), vim.log.levels.ERROR)
+        notify(("pack_check callback failed: %s"):format(cb_err), vim.log.levels.ERROR)
       end
     end
   end)
@@ -221,10 +266,15 @@ local function failure_message(failed)
   return ("Failed to check %d plugin(s): %s"):format(#failed, table.concat(parts, ", "))
 end
 
-local function notify_failures(results)
-  if #results.failed > 0 then
-    vim.notify(failure_message(results.failed), vim.log.levels.WARN)
+local function up_to_date_message(results)
+  if results.checkable > 0 then
+    return "All plugins are up to date"
   end
+  return "No plugins could be checked for updates"
+end
+
+local function names_of(results)
+  return table.concat(results.updates, ", ")
 end
 
 -- Silent when nothing is available; only a warning for failed checks.
@@ -236,68 +286,76 @@ function M.schedule_daily()
 
     M.check(function(results)
       if #results.updates > 0 then
-        vim.notify(
+        notify(
           ("%d plugin update(s) available: %s. Press <leader>Pu to review."):format(
             #results.updates,
-            table.concat(results.updates, ", ")
+            names_of(results)
           ),
           vim.log.levels.INFO
         )
       end
-      notify_failures(results)
+      if #results.failed > 0 then
+        notify(failure_message(results.failed), vim.log.levels.WARN)
+      end
     end)
   end, DAILY_DELAY)
 end
 
--- Manual check (<leader>Ps): always reports something.
+-- Manual check (<leader>Ps): shows progress, then always reports a result.
 function M.report()
+  notify("Checking for plugin updates…", vim.log.levels.INFO)
   M.check(function(results)
-    if #results.updates > 0 then
-      vim.notify(
+    if #results.failed > 0 then
+      notify(failure_message(results.failed), vim.log.levels.WARN)
+    elseif #results.updates > 0 then
+      notify(
         ("%d plugin update(s) available: %s. Press <leader>Pu to review."):format(
           #results.updates,
-          table.concat(results.updates, ", ")
+          names_of(results)
         ),
         vim.log.levels.INFO
       )
-    end
-
-    if #results.failed > 0 then
-      notify_failures(results)
-    end
-
-    if #results.updates == 0 and #results.failed == 0 then
-      if results.checkable > 0 then
-        vim.notify("All plugins are up to date", vim.log.levels.INFO)
-      else
-        vim.notify("No plugins could be checked for updates", vim.log.levels.INFO)
-      end
+    else
+      notify(up_to_date_message(results), vim.log.levels.INFO)
     end
   end)
 end
 
 -- <leader>Pu (force=false) / <leader>PU (force=true).
 function M.update(force)
+  notify("Checking for plugin updates…", vim.log.levels.INFO)
   M.check(function(results)
-    notify_failures(results)
-
     if #results.updates == 0 then
-      if #results.failed == 0 then
-        if results.checkable > 0 then
-          vim.notify("All plugins are up to date", vim.log.levels.INFO)
-        else
-          vim.notify("No plugins could be checked for updates", vim.log.levels.INFO)
-        end
+      if #results.failed > 0 then
+        notify(failure_message(results.failed), vim.log.levels.WARN)
+      else
+        notify(up_to_date_message(results), vim.log.levels.INFO)
       end
       return
+    end
+
+    if force then
+      notify(
+        ("Updating %d plugin(s): %s…"):format(#results.updates, names_of(results)),
+        vim.log.levels.INFO
+      )
+    else
+      notify(
+        ("%d update(s) found — opening review…"):format(#results.updates),
+        vim.log.levels.INFO
+      )
     end
 
     -- Canceling the interactive review is not an error and stays silent.
     local ok, err = pcall(vim.pack.update, nil, { force = force })
     if not ok then
-      vim.notify(("Failed to update plugins: %s"):format(err), vim.log.levels.ERROR)
+      notify(("Failed to update plugins: %s"):format(err), vim.log.levels.ERROR)
+    elseif #results.failed > 0 then
+      notify(failure_message(results.failed), vim.log.levels.WARN)
     end
   end)
 end
+
+M.NOTIFY_ID = NOTIFY_ID
 
 return M
