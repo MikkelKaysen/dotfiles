@@ -1,7 +1,7 @@
 {
   "name": "Home",
   "created_at": "2026-12-10T19:54:54.371525359Z",
-  "updated_at": "2026-12-10T19:54:54.371999801Z",
+  "updated_at": "2026-12-10T20:09:45.313531727Z",
   "outputs": [
     {
       "key": "dell inc.|dell p2416d|07c5368h2dpl",
@@ -30,8 +30,8 @@
     }
   ],
   "workspaces": {
-    "enabled": false,
-    "strategy": "manual",
+    "enabled": true,
+    "strategy": "sequential",
     "max_workspaces": 9,
     "group_size": 3,
     "monitor_order": [
@@ -40,10 +40,9 @@
     "rules": [
       {
         "workspace": "name:gaming",
-        "output_key": "dell inc.|dell p2416d|07c5368h2dpl",
-        "output_name": "DP-1",
-        "default": true,
-        "persistent": true
+        "output_key": "eDP-1",
+        "output_name": "eDP-1",
+        "default": true
       }
     ]
   },
